@@ -2,8 +2,8 @@
 
 [MIT license](./LICENSE) | [usemycontext.ai](https://usemycontext.ai) | [Docs](https://usemycontext.ai/docs) | [`usemycontext` SDK on npm](https://www.npmjs.com/package/usemycontext)
 
-UseMyContext is the personal context layer for AI. You keep one profile of who you are and what you are
-working on, and any AI client reads it over MCP. This brings that into OpenCode: sign in once and
+One context. Every AI app. UseMyContext keeps who you are, what you are working on, your files and your
+calendar in one place, and any AI client reads it over MCP. This brings that into OpenCode: sign in once and
 OpenCode answers with your context already in the room - who you are, what this project is to you, what
 your documents say. And it does not wait to be asked: when a question touches you personally, OpenCode is
 guided to check your profile and documents before saying it does not know about you, and when a
@@ -90,7 +90,7 @@ with **dynamic client registration** (RFC 7591): the client registers itself at 
 [rules](https://opencode.ai/docs/rules/)):
 
 - A remote server is `{ "type": "remote", "url": "...", "enabled": true, "oauth": {} }`. Unlike
-  Antigravity and the Gemini CLI, OpenCode's remote field really is `url`.
+  the Gemini CLI (`httpUrl`), OpenCode's remote field really is `url`.
 - The docs state: "OpenCode automatically handles OAuth authentication for remote MCP servers", and that
   when a server requires authentication OpenCode will "Detect the 401 response and initiate the OAuth
   flow", "Use Dynamic Client Registration (RFC 7591) if supported by the server", and "Store tokens
@@ -139,9 +139,9 @@ The UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTT
 tools `profile`, `list_profiles`, `info`, `account`, `list_files`, `search_files`, `get_file`, `search`,
 `fetch` (thin aliases of `search_files`/`get_file` for ChatGPT deep-research compatibility), `ask_docs`,
 `query_table`, `suggest_update`, `shared_context` - all read-only against your files. One tool,
-`suggest_update`, can write: it files a pending suggestion that you review and approve in the web app.
-Nothing the AI does ever edits your profile or your files directly, and every access leaves a record in
-your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
+`suggest_update`, can write. Your answers to the first setup questions save straight to your profile;
+everything else waits for your approval in the web app. Nothing the AI does ever touches your files, and
+every access leaves a record in your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
 OpenCode is guided to offer that save before the context is lost - so the loop closes at both ends: your
 context is read at the start of a session, and what the session taught is offered back at the end.
 
@@ -158,8 +158,8 @@ locally.
 
 - Reads: your profile and the files you uploaded to UseMyContext, scoped to the connected or mapped
   project.
-- Writes: nothing to your files. The one write tool, `suggest_update`, files a pending suggestion that
-  you review and approve in the web app.
+- Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
+  setup questions straight to your profile; everything else waits for your approval in the web app.
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time, with `opencode mcp logout` or from the web app's Connect page.
 - The plugin never uploads your repo code or files. The only local thing it reads is the `.umc` marker.

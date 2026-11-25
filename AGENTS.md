@@ -4,8 +4,8 @@ Machine-first notes for coding agents. Human docs: README.md.
 
 ## What this is
 
-UseMyContext (usemycontext.ai) is the personal context layer for AI: one user-owned profile plus
-uploaded files, served to any MCP client from the remote server `https://mcp.usemycontext.ai/mcp`
+UseMyContext (usemycontext.ai) is one context for every AI app: a user-owned profile, uploaded
+files and calendar, served to any MCP client from the remote server `https://mcp.usemycontext.ai/mcp`
 (Streamable HTTP, OAuth 2.1 with RFC 7591 dynamic client registration). This repo is the UseMyContext
 integration for OpenCode: an MCP server entry, an instructions file, and an optional plugin module.
 
@@ -18,7 +18,7 @@ each session.
 ## Install (OpenCode)
 
 Three pieces, because an OpenCode plugin cannot register an MCP server and cannot add instructions.
-`opencode.example.json` is all three in one file.
+`opencode.example.json` holds the first two (server + instructions).
 
 1. The MCP server, in `opencode.json` or `~/.config/opencode/opencode.json`:
 
@@ -83,8 +83,8 @@ Three rules in `index.js` are security boundaries, not preferences. Do not relax
 
 - `validatedMarker()` is the ONLY way a marker is read. It reads at most 4096 bytes of a REGULAR,
   NON-SYMLINK file, applies the two patterns above, and refuses the WHOLE mapping on any miss. Its rules
-  are mirrored byte-for-byte by the shell `umc_marker_load` block in the Claude Code, Cursor and
-  Antigravity plugin trees, and the UseMyContext maintainers' regression suite fails if either
+  are mirrored byte-for-byte by the shell `umc_marker_load` block in the Claude Code and Cursor
+  plugin trees, and the UseMyContext maintainers' regression suite fails if either
   spelling drifts.
 - The candidate directories are `directory` and `worktree` only. `process.cwd()` was removed: with a
   global install it let a project with no marker inherit the `.umc` from wherever OpenCode was launched.
@@ -106,7 +106,7 @@ assuming a shape; verify it against the docs or a running build first.
 - The MCP tools are all read-only against the user's files (`search` and `fetch` are thin aliases of
   `search_files` and `get_file`, added for ChatGPT deep-research compatibility).
 - One tool, `suggest_update`, can write: it files a pending suggestion that the user reviews and
-  approves in the web app. Nothing the AI does ever edits the profile or files directly.
+  approves in the web app. Only the user's own setup answers save straight to the profile; nothing the AI does ever touches their files.
 - WHEN to reach for `suggest_update`: when a conversation has surfaced something new and durable about
   the user and is wrapping up (the user says thanks, goodbye, or that's all, or the task completes),
   offer to save it before the context is lost. The server advertises this trigger in its own tool

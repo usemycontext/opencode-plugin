@@ -1,7 +1,7 @@
 {
   "name": "opencode-usemycontext",
-  "version": "1.0.2",
-  "description": "Your personal context layer for AI, served to OpenCode over MCP. Map each folder to one of your @handle profiles so every session in that folder reads the right context.",
+  "version": "1.0.3",
+  "description": "One context, every AI app, served to OpenCode over MCP. Map each folder to one of your projects (each has its own @handle) so every session in that folder reads the right context.",
   "type": "module",
   "main": "index.js",
   "exports": {
