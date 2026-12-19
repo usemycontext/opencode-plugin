@@ -2,7 +2,7 @@
 
 [MIT license](./LICENSE) | [usemycontext.ai](https://usemycontext.ai) | [Docs](https://usemycontext.ai/docs) | [`usemycontext` SDK on npm](https://www.npmjs.com/package/usemycontext)
 
-Own your context, for every AI app. UseMyContext keeps who you are, what you are working on, your files and your
+UseMyContext is the AI Context Manager you own. It keeps who you are, what you are working on, your files and your
 calendar in one place, and any AI client reads it over MCP. This brings that into OpenCode: sign in once and
 OpenCode answers with your context already in the room - who you are, what this project is to you, what
 your documents say. And it does not wait to be asked: when a question touches you personally, OpenCode is
@@ -184,5 +184,6 @@ locally.
 ## Links
 
 - Docs: [usemycontext.ai/docs](https://usemycontext.ai/docs)
+- Building on Cloudflare? See [usemycontext.ai/docs/cloudflare](https://usemycontext.ai/docs/cloudflare/)
 - Web app: [usemycontext.ai](https://usemycontext.ai)
 - MCP endpoint: `https://mcp.usemycontext.ai/mcp`
