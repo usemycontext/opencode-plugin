@@ -6,7 +6,7 @@ UseMyContext is the AI Context Manager you own. It keeps who you are, what you a
 calendar in one place, and any AI client reads it over MCP. This brings that into OpenCode: sign in once and
 OpenCode answers with your context already in the room - who you are, what this project is to you, what
 your documents say. And it does not wait to be asked: when a question touches you personally, OpenCode is
-guided to check your profile and documents before saying it does not know about you, and when a
+guided to check your context and documents before saying it does not know about you, and when a
 conversation wraps up having learned something durable about you, it is guided to offer to save that
 before the context is lost.
 
@@ -76,7 +76,7 @@ one at [usemycontext.ai](https://usemycontext.ai) first.
 ## Try it in 30 seconds
 
 **No signup needed.** At the browser sign-in, use `demo@usemycontext.ai` with code `424242`
-(fixed - no email access needed). A shared, read-only demo account with a full profile, files, and a
+(fixed - no email access needed). A shared, read-only demo account with a filled-in context, files, and a
 shared context. Then ask OpenCode "what do you know about me?". Docs:
 [usemycontext.ai/docs](https://usemycontext.ai/docs)
 
@@ -111,7 +111,7 @@ server and the instructions are wired in steps 1 and 2 rather than by the plugin
 
 ## One folder, one context
 
-A work repo reads your @work profile. A side project reads your @personal one. Same editor, different
+A work repo reads your @work context. A side project reads your @personal one. Same editor, different
 context, chosen by the folder you are in.
 
 To bind a folder to a project, drop a `.umc` file in the project root
@@ -127,7 +127,7 @@ followed by letters, digits and `-`, up to 40. Anything else and the whole marke
 repository you did not write cannot use one to talk to your assistant.
 
 `projectId` is what scopes the reads. `handle` is an optional readable label. Find both in the web app on
-the project's page. With no `.umc`, the folder reads your account's active profile.
+the project's page. With no `.umc`, the folder reads your account's active context.
 
 An explicit `projectId` in a tool call always wins over the marker, so a deliberate cross-project read is
 never silently rewritten. The UseMyContext server verifies the id belongs to you before scoping the read,
@@ -139,8 +139,8 @@ The UseMyContext MCP server at `https://mcp.usemycontext.ai/mcp` (Streamable HTT
 tools `profile`, `list_profiles`, `info`, `account`, `list_files`, `search_files`, `get_file`, `search`,
 `fetch` (thin aliases of `search_files`/`get_file` for ChatGPT deep-research compatibility), `ask_docs`,
 `query_table`, `suggest_update`, `shared_context` - all read-only against your files. One tool,
-`suggest_update`, can write. Your answers to the first setup questions save straight to your profile;
-everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your files, and
+`suggest_update`, can write. Your answers to the first setup questions save straight to your context;
+everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat). Nothing the AI does ever touches your files, and
 every access leaves a record in your audit trail. When a conversation is wrapping up having surfaced something new and durable about you,
 OpenCode is guided to offer that save before the context is lost - so the loop closes at both ends: your
 context is read at the start of a session, and what the session taught is offered back at the end.
@@ -160,11 +160,11 @@ locally.
 
 ## What it can and cannot do
 
-- Reads: your profile, the files you uploaded to UseMyContext, and what you chose to connect from your
+- Reads: your context, the files you uploaded to UseMyContext, and what you chose to connect from your
   clouds (Dropbox and kDrive folders, Google Drive files, Notion pages), scoped to the connected or
   mapped project.
 - Writes: nothing to your files. The one write tool, `suggest_update`, saves your answers to the first
-  setup questions straight to your profile; everything else waits for your approval in the web app (while your profile is still empty, you can also say yes to it in the chat).
+  setup questions straight to your context; everything else waits for your approval in the web app (while your context is still empty, you can also say yes to it in the chat).
 - Every access leaves a record in your audit trail.
 - You can revoke access at any time, with `opencode mcp logout` or from the web app's Connect page.
 - The plugin never uploads your repo code or files. The only local thing it reads is the `.umc` marker.
