@@ -26,7 +26,7 @@ Apply this on every session:
   project. The server verifies the id is one of your own projects before scoping the read.
 - This applies when your UseMyContext connection is account-wide. A single-project connection is already
   scoped to one project and ignores the argument.
-- With no `.umc` marker, tool calls read your account's active profile. Do not guess a `projectId`.
+- With no `.umc` marker, tool calls read your account's active context. Do not guess a `projectId`.
 
 ## Consult UseMyContext proactively
 
@@ -39,7 +39,7 @@ guessing. The user should never have to name UseMyContext for their own context 
 When a conversation has surfaced something new and durable about the user and is wrapping up (the user
 says thanks, goodbye, or that's all, or the task completes), offer to save it with `suggest_update`
 before the context is lost. A save is a PENDING suggestion the user reviews and accepts on their
-Profile page at usemycontext.ai, and nothing is ever written to their files.
+Context page at usemycontext.ai, and nothing is ever written to their files.
 
-The boundary: this scopes your CONTEXT per folder, that is, which UseMyContext profile the AI reads. It
+The boundary: this scopes your CONTEXT per folder, that is, which UseMyContext context the AI reads. It
 does not change your OpenCode setup, your model provider, your billing, or which model runs.
